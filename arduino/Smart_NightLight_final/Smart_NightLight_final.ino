@@ -35,6 +35,12 @@ int selectedColor = 0;
 // Check if the joystick is ready to change colour
 bool joystickReady = true;
 
+// Keep the light on when nobody is nearby
+bool keepLightOn = false;
+
+// Remember the last button state
+int previousButtonState = HIGH;
+
 // Timing for fading
 unsigned long previousFadeTime = 0;
 int fadeInterval = 20;
@@ -175,6 +181,18 @@ void loop() {
     int yValue = analogRead(PIN_Y);
     int buttonState = digitalRead(PIN_SW);
 
+    // Switch Keep Light On when pressed
+    if (buttonState == LOW && previousButtonState == HIGH) {
+        if (keepLightOn == false) {
+            keepLightOn = true;
+        } else {
+            keepLightOn = false;
+        }
+    }
+
+    // Remember the last button state
+    previousButtonState = buttonState;
+
     // Increase or decrease brightness
     if (yValue > 800) {
     selectedBrightness += 5;
@@ -221,9 +239,10 @@ void loop() {
     // 1. The room is dark
     // 2. The distance reading is valid
     // 3. Someone is within the distance threshold
+    // Turn on if dark and someone is nearby or KeepOn is enabled
     if (lightValue < darknessThreshold &&
-        distance > 0 &&
-        distance < distanceThreshold) {
+    ((distance > 0 && distance < distanceThreshold) ||
+    keepLightOn == true)) {
 
         // Turn on the light with the chosen brightness
         targetBrightness = selectedBrightness;
@@ -270,7 +289,11 @@ void loop() {
 
     // Chosen colour
     Serial.print(" | Colour: ");
-    Serial.println(selectedColor);
+    Serial.print(selectedColor);
+
+    // Keep light on setting
+    Serial.print(" | KeepOn: ");
+    Serial.println(keepLightOn);
 
     } 
     // End of sensor timing.
