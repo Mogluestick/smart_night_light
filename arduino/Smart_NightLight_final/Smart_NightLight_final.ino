@@ -26,6 +26,15 @@ int distanceThreshold = 30;
 int currentBrightness = 0;
 int targetBrightness = 0;
 
+// Brightness chosen by the user
+int selectedBrightness = 40;
+
+// Chosen colour
+int selectedColor = 0;
+
+// Check if the joystick is ready to change colour
+bool joystickReady = true;
+
 // Timing for fading
 unsigned long previousFadeTime = 0;
 int fadeInterval = 20;
@@ -112,10 +121,26 @@ void fadeLight() {
             currentBrightness--;
         }
 
-        // Maintain the warm orange colour
-        int greenBrightness = currentBrightness * 12 / 40;
+        // Warm orange
+        if (selectedColor == 0) {
+            int greenBrightness = currentBrightness * 12 / 40;
+            setColor(currentBrightness, greenBrightness, 0);
+        }
 
-        setColor(currentBrightness, greenBrightness, 0);
+        // Red
+        else if (selectedColor == 1) {
+            setColor(currentBrightness, 0, 0);
+        }
+
+        // Blue
+        else if (selectedColor == 2) {
+            setColor(0, 0, currentBrightness);
+        }
+
+        // White
+        else if (selectedColor == 3) {
+            setColor(currentBrightness, currentBrightness, currentBrightness);
+        }
     }
 }
 
@@ -150,6 +175,45 @@ void loop() {
     int yValue = analogRead(PIN_Y);
     int buttonState = digitalRead(PIN_SW);
 
+    // Increase or decrease brightness
+    if (yValue > 800) {
+    selectedBrightness += 5;
+    } else if (yValue < 300) {
+    selectedBrightness -= 5;
+    }
+
+    // Keep brightness between 0 and 255
+    if (selectedBrightness > 255) {
+    selectedBrightness = 255;
+    }
+
+    if (selectedBrightness < 0) {
+    selectedBrightness = 0;
+    }
+
+    // Choose the next or previous colour
+    if (xValue > 800 && joystickReady == true) {
+        selectedColor--;
+        joystickReady = false;
+    } else if (xValue < 300 && joystickReady == true) {
+        selectedColor++;
+        joystickReady = false;
+    }
+
+    // Reset when the joystick is centred
+    if (xValue >= 300 && xValue <= 800) {
+        joystickReady = true;
+    }
+
+    // Loop through the colours
+    if (selectedColor > 3) {
+        selectedColor = 0;
+    }
+
+    if (selectedColor < 0) {
+        selectedColor = 3;
+    }
+
     // Store whether the night light is on or off
     int lightState = 0;
 
@@ -161,9 +225,8 @@ void loop() {
         distance > 0 &&
         distance < distanceThreshold) {
 
-        // Produce a dim, warm yellow-orange colour
-        // Set the desired brightness when activated
-        targetBrightness = 40;
+        // Turn on the light with the chosen brightness
+        targetBrightness = selectedBrightness;
         lightState = 1;
 
     } else {
@@ -193,9 +256,21 @@ void loop() {
     Serial.print(" | Button: ");
     Serial.print(buttonState);
 
-    // If night light is on or off:
+    // Light status
     Serial.print(" | LED: ");
-    Serial.println(lightState);
+    Serial.print(lightState);
+
+    // Brightness chosen using the joystick
+    Serial.print(" | Chosen.Brightness: ");
+    Serial.print(selectedBrightness);
+
+    // Current LED brightness
+    Serial.print(" | Current.Brightness: ");
+    Serial.print(currentBrightness);
+
+    // Chosen colour
+    Serial.print(" | Colour: ");
+    Serial.println(selectedColor);
 
     } 
     // End of sensor timing.
