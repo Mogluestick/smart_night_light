@@ -22,6 +22,18 @@ const int PIN_SW = 2;
 int darknessThreshold = 300;
 int distanceThreshold = 30;
 
+// Current and desired LED brightness
+int currentBrightness = 0;
+int targetBrightness = 0;
+
+// Timing for fading
+unsigned long previousFadeTime = 0;
+int fadeInterval = 20;
+
+// Timing for sensor readings.
+unsigned long previousSensorTime = 0;
+int sensorInterval = 200;
+
 void setup() {
 
     Serial.begin(9600);
@@ -85,7 +97,49 @@ void setColor(int red, int green, int blue) {
     analogWrite(PIN_BLUE, blue);
 }
 
+// Gradually fade the LED in or out
+void fadeLight() {
+
+    // Check if 20 milliseconds have passed
+    if (millis() - previousFadeTime >= fadeInterval) {
+
+        previousFadeTime = millis();
+
+        // Increase or decrease brightness
+        if (currentBrightness < targetBrightness) {
+            currentBrightness++;
+        } else if (currentBrightness > targetBrightness) {
+            currentBrightness--;
+        }
+
+        // Maintain the warm orange colour
+        int greenBrightness = currentBrightness * 12 / 40;
+
+        setColor(currentBrightness, greenBrightness, 0);
+    }
+}
+
+
+
+
+
+
+
+// space so its easier to find the void loop function
+
+
+
+
+
+
+
+
+
 void loop() {
+    // Check if it is time to read the sensors.
+    if (millis() - previousSensorTime >= sensorInterval) {
+
+    previousSensorTime = millis();
 
     // Read both sensors
     int lightValue = readLight();
@@ -108,13 +162,15 @@ void loop() {
         distance < distanceThreshold) {
 
         // Produce a dim, warm yellow-orange colour
-        setColor(40, 12, 0);
+        // Set the desired brightness when activated
+        targetBrightness = 40;
         lightState = 1;
 
     } else {
 
         // Turn off all three colours
-        setColor(0, 0, 0);
+        // Set the desired brightness to off
+        targetBrightness = 0;
         lightState = 0;
     }
 
@@ -141,5 +197,9 @@ void loop() {
     Serial.print(" | LED: ");
     Serial.println(lightState);
 
-    delay(200);
+    } 
+    // End of sensor timing.
+
+    // Update the LED independently.
+    fadeLight();
 }
