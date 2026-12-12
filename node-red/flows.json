@@ -44,7 +44,8 @@
                 "default": "#0094CE",
                 "baseColor": "#0094CE",
                 "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": false
+                "edited": true,
+                "reset": false
             },
             "darkTheme": {
                 "default": "#097479",
@@ -146,7 +147,7 @@
         "id": "15918b9f733281b5",
         "type": "ui_group",
         "name": "Sensor History",
-        "tab": "43aabae9eca96683",
+        "tab": "f7db409ceb3b26f2",
         "order": 2,
         "disp": true,
         "width": 6,
@@ -168,7 +169,7 @@
         "id": "66ac84fe64c0714b",
         "type": "ui_group",
         "name": "Live Statistics",
-        "tab": "43aabae9eca96683",
+        "tab": "f7db409ceb3b26f2",
         "order": 4,
         "disp": true,
         "width": 6,
@@ -190,12 +191,20 @@
         "id": "d8253b014b8854e9",
         "type": "ui_group",
         "name": "Usage Statistics",
-        "tab": "43aabae9eca96683",
+        "tab": "f7db409ceb3b26f2",
         "order": 6,
         "disp": true,
         "width": 6,
         "collapse": false,
         "className": ""
+    },
+    {
+        "id": "f7db409ceb3b26f2",
+        "type": "ui_tab",
+        "name": "Statistics & History",
+        "icon": "assessment",
+        "disabled": false,
+        "hidden": false
     },
     {
         "id": "5ccfde76294dd1e8",
@@ -1185,7 +1194,7 @@
         ]
     },
     {
-        "id": "c2e63b30a19b4092",
+        "id": "f6df92f9e2b4c824",
         "type": "global-config",
         "env": [],
         "modules": {
