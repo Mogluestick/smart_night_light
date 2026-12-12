@@ -49,6 +49,13 @@ int fadeInterval = 20;
 unsigned long previousSensorTime = 0;
 int sensorInterval = 200;
 
+// Store incoming commands
+String command = "";
+
+// Ignore commands that are too long
+bool commandTooLong = false;
+
+
 void setup() {
 
     Serial.begin(9600);
@@ -150,7 +157,80 @@ void fadeLight() {
     }
 }
 
+// Check if the text only contains numbers
+bool isValidNumber(String text) {
 
+    // Check the length
+    if (text.length() == 0 || text.length() > 4) {
+        return false;
+    }
+
+    // Check each character
+    for (int i = 0; i < text.length(); i++) {
+
+        if (text[i] < '0' || text[i] > '9') {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Read commands from Node-RED
+void receiveCommands() {
+
+    while (Serial.available() > 0) {
+
+        char received = Serial.read();
+
+        // Check if the command is complete
+        if (received == '\n') {
+
+            // Get the number after the command letter
+            String number = command.substring(2);
+
+            // Check if the command is valid
+            if (commandTooLong == false && isValidNumber(number)) {
+
+                int value = number.toInt();
+
+                // Change brightness
+                if (command.startsWith("B:") &&
+                    value >= 0 && value <= 255) {
+
+                    selectedBrightness = value;
+                }
+
+                // Change colour
+                else if (command.startsWith("C:") &&
+                         value >= 0 && value <= 3) {
+
+                    selectedColor = value;
+                }
+
+                // Change darkness threshold
+                else if (command.startsWith("T:") &&
+                         value >= 0 && value <= 1023) {
+
+                    darknessThreshold = value;
+                }
+            }
+
+            // Reset for the next command
+            command = "";
+            commandTooLong = false;
+
+        } else if (received != '\r') {
+
+            // Limit the command length
+            if (command.length() < 6) {
+                command += received;
+            } else {
+                commandTooLong = true;
+            }
+        }
+    }
+}
 
 
 
@@ -299,6 +379,9 @@ void loop() {
     } 
     // End of sensor timing.
 
-    // Update the LED independently.
+    // Read incoming commands
+    receiveCommands();
+
+    // Update the LED independently
     fadeLight();
 }
