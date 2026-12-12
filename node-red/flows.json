@@ -197,7 +197,7 @@
         "z": "89487331617e744d",
         "name": "",
         "serial": "a0200e0a0e97b014",
-        "x": 150,
+        "x": 110,
         "y": 340,
         "wires": [
             [
@@ -775,7 +775,7 @@
         "type": "function",
         "z": "89487331617e744d",
         "name": "Darkness Alert",
-        "func": "// Get the last room condition\nlet wasDark = context.get(\"wasDark\") || false;\n\n// Check if the room is dark\nlet isDark = false;\n\nif (msg.payload.light < 300) {\n    isDark = true;\n}\n\n// Save the room condition\ncontext.set(\"wasDark\", isDark);\n\n// Send an alert when it gets dark\nif (isDark == true && wasDark == false) {\n    msg.payload = \"The room is now dark\";\n    return msg;\n}\n\n// Stop repeated alerts\nreturn null;",
+        "func": "// Get the last room condition\nlet wasDark = context.get(\"wasDark\") || false;\n\n// Get the last alert time\nlet lastAlert = context.get(\"lastAlert\") || 0;\n\n// Get the current time\nlet now = Date.now();\n\n// Check if the room is dark\nlet isDark = false;\n\nif (msg.payload.light < 300) {\n    isDark = true;\n}\n\n// Save the room condition\ncontext.set(\"wasDark\", isDark);\n\n// Only send an alert after 10 seconds\nif (isDark == true && wasDark == false &&\n    now - lastAlert >= 10000) {\n\n    context.set(\"lastAlert\", now);\n\n    msg.payload = \"The room is now dark\";\n    return msg;\n}\n\n// Stop repeated alerts\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -810,7 +810,7 @@
         "wires": []
     },
     {
-        "id": "addbb820ba8e1f29",
+        "id": "ba2871cbcd34162b",
         "type": "global-config",
         "env": [],
         "modules": {
