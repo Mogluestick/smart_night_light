@@ -154,6 +154,17 @@
         "className": ""
     },
     {
+        "id": "16662721889b73e8",
+        "type": "ui_group",
+        "name": "Night Light Status",
+        "tab": "43aabae9eca96683",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "5ccfde76294dd1e8",
         "type": "debug",
         "z": "89487331617e744d",
@@ -202,7 +213,11 @@
                 "5ccfde76294dd1e8",
                 "fd766e85a27dd11e",
                 "417965a7cb0a0eb9",
-                "3234b23c29c3d6d5"
+                "3234b23c29c3d6d5",
+                "18c42c0b46d3e0fb",
+                "8ed857967104409b",
+                "63381efed606d9f9",
+                "f43a545720c6e38e"
             ]
         ]
     },
@@ -441,7 +456,178 @@
         ]
     },
     {
-        "id": "f276b91d9495b221",
+        "id": "18c42c0b46d3e0fb",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Get LED status",
+        "func": "// Check if the LED is on\nif (msg.payload.currentBrightness > 0) {\n    msg.payload = \"ON\";\n} else {\n    msg.payload = \"OFF\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 720,
+        "wires": [
+            [
+                "11fc076ff163bcf1"
+            ]
+        ]
+    },
+    {
+        "id": "11fc076ff163bcf1",
+        "type": "ui_text",
+        "z": "89487331617e744d",
+        "group": "16662721889b73e8",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "LED Status",
+        "label": "LED Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1050,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "8ed857967104409b",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Get LED Brightness",
+        "func": "// Get the current LED brightness\nmsg.payload = msg.payload.currentBrightness;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 820,
+        "wires": [
+            [
+                "1b5b431286ab2cc6"
+            ]
+        ]
+    },
+    {
+        "id": "1b5b431286ab2cc6",
+        "type": "ui_gauge",
+        "z": "89487331617e744d",
+        "name": "LED Brightness",
+        "group": "16662721889b73e8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "LED Brightness",
+        "label": "PWM",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "255",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1060,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "63381efed606d9f9",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Get Selected Colour",
+        "func": "// Get the chosen colour\nlet colour = msg.payload.colour;\n\n// Show the colour name\nif (colour == 0) {\n    msg.payload = \"Warm Orange\";\n} else if (colour == 1) {\n    msg.payload = \"Red\";\n} else if (colour == 2) {\n    msg.payload = \"Blue\";\n} else if (colour == 3) {\n    msg.payload = \"White\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 920,
+        "wires": [
+            [
+                "ea4dbabef3c1030b"
+            ]
+        ]
+    },
+    {
+        "id": "ea4dbabef3c1030b",
+        "type": "ui_text",
+        "z": "89487331617e744d",
+        "group": "16662721889b73e8",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Selected Colour",
+        "label": "Selected Colour",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1060,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "f43a545720c6e38e",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Get KeepOn Status",
+        "func": "// Check if KeepOn is enabled\nif (msg.payload.keepOn == 1) {\n    msg.payload = \"Enabled\";\n} else {\n    msg.payload = \"Disabled\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 1020,
+        "wires": [
+            [
+                "d0cc562a369ae8b1"
+            ]
+        ]
+    },
+    {
+        "id": "d0cc562a369ae8b1",
+        "type": "ui_text",
+        "z": "89487331617e744d",
+        "group": "16662721889b73e8",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Keep Light On",
+        "label": "Keep Light On",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1060,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "0bcd54d14cee5fe5",
         "type": "global-config",
         "env": [],
         "modules": {
