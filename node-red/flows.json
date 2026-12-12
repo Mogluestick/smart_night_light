@@ -191,7 +191,7 @@
         "type": "debug",
         "z": "89487331617e744d",
         "name": "debug 1",
-        "active": false,
+        "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -221,7 +221,7 @@
         "type": "function",
         "z": "89487331617e744d",
         "name": "Validate and Process Data",
-        "func": "// Get the message and remove extra spaces\nlet data = msg.payload.trim();\n\n// Check the message format\nlet result = data.match(/^Light: (\\d+) \\| Distance: (-?\\d+\\.\\d+) cm \\| X: (\\d+) \\| Y: (\\d+) \\| Button: ([01]) \\| LED: ([01]) \\| Chosen\\.Brightness: (\\d+) \\| Current\\.Brightness: (\\d+) \\| Colour: ([0-3]) \\| KeepOn: ([01])$/);\n\n// Ignore incorrect messages\nif (result == null) {\n    return null;\n}\n\n// Separate the readings\nmsg.payload = {\n    light: Number(result[1]),\n    distance: Number(result[2]),\n    x: Number(result[3]),\n    y: Number(result[4]),\n    button: Number(result[5]),\n    led: Number(result[6]),\n    selectedBrightness: Number(result[7]),\n    currentBrightness: Number(result[8]),\n    colour: Number(result[9]),\n    keepOn: Number(result[10])\n};\n\n// Check the sensor limits\nif (msg.payload.light > 1023 ||\n    msg.payload.x > 1023 ||\n    msg.payload.y > 1023) {\n    return null;\n}\n\n// Check the brightness limits\nif (msg.payload.selectedBrightness > 255 ||\n    msg.payload.currentBrightness > 255) {\n    return null;\n}\n\n// Ignore invalid negative distances\nif (msg.payload.distance < 0 && msg.payload.distance != -1) {\n    return null;\n}\n\n// Send the data to the next node\nreturn msg;",
+        "func": "// Get the message and remove extra spaces\nlet data = msg.payload.trim();\n\n// Check the message format\nlet result = data.match(/^Light: (\\d+) \\| Distance: (-?\\d+\\.\\d+) cm \\| X: (\\d+) \\| Y: (\\d+) \\| Button: ([01]) \\| LED: ([01]) \\| Chosen\\.Brightness: (\\d+) \\| Current\\.Brightness: (\\d+) \\| Colour: ([0-3]) \\| KeepOn: ([01]) \\| Threshold: (\\d+)$/);\n\n// Ignore incorrect messages\nif (result == null) {\n    return null;\n}\n\n// Separate the readings\nmsg.payload = {\n    light: Number(result[1]),\n    distance: Number(result[2]),\n    x: Number(result[3]),\n    y: Number(result[4]),\n    button: Number(result[5]),\n    led: Number(result[6]),\n    selectedBrightness: Number(result[7]),\n    currentBrightness: Number(result[8]),\n    colour: Number(result[9]),\n    keepOn: Number(result[10]),\n    threshold: Number(result[11])\n};\n\n// Check the sensor and threshold limits\nif (msg.payload.light > 1023 ||\n    msg.payload.x > 1023 ||\n    msg.payload.y > 1023 ||\n    msg.payload.threshold > 1023) {\n    return null;\n}\n\n// Check the brightness limits\nif (msg.payload.selectedBrightness > 255 ||\n    msg.payload.currentBrightness > 255) {\n    return null;\n}\n\n// Ignore invalid negative distances\nif (msg.payload.distance < 0 && msg.payload.distance != -1) {\n    return null;\n}\n\n// Send the data to the next node\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -244,7 +244,8 @@
                 "59dbcb87cbc9d688",
                 "762566c55a1149b0",
                 "ca40c23f05d72d70",
-                "7cc2e0baa064b74a"
+                "7cc2e0baa064b74a",
+                "4e9891724a443c3c"
             ]
         ]
     },
@@ -747,7 +748,7 @@
         "type": "function",
         "z": "89487331617e744d",
         "name": "Room Condition",
-        "func": "// Check if the room is dark\nif (msg.payload.light < 300) {\n    msg.payload = \"Dark\";\n} else {\n    msg.payload = \"Bright\";\n}\n\nreturn msg;",
+        "func": "// Check if the room is dark\nif (msg.payload.light < msg.payload.threshold) {\n    msg.payload = \"Dark\";\n} else {\n    msg.payload = \"Bright\";\n}\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -788,7 +789,7 @@
         "type": "function",
         "z": "89487331617e744d",
         "name": "Darkness Alert",
-        "func": "// Get the last room condition\nlet wasDark = context.get(\"wasDark\") || false;\n\n// Get the last alert time\nlet lastAlert = context.get(\"lastAlert\") || 0;\n\n// Get the current time\nlet now = Date.now();\n\n// Check if the room is dark\nlet isDark = false;\n\nif (msg.payload.light < 300) {\n    isDark = true;\n}\n\n// Save the room condition\ncontext.set(\"wasDark\", isDark);\n\n// Only send an alert after 10 seconds\nif (isDark == true && wasDark == false &&\n    now - lastAlert >= 10000) {\n\n    context.set(\"lastAlert\", now);\n\n    msg.payload = \"The room is now dark\";\n    return msg;\n}\n\n// Stop repeated alerts\nreturn null;",
+        "func": "// Get the last room condition\nlet wasDark = context.get(\"wasDark\") || false;\n\n// Get the last alert time\nlet lastAlert = context.get(\"lastAlert\") || 0;\n\n// Get the current time\nlet now = Date.now();\n\n// Check if the room is dark\nlet isDark = false;\n\nif (msg.payload.light < msg.payload.threshold) {\n    isDark = true;\n}\n\n// Save the room condition\ncontext.set(\"wasDark\", isDark);\n\n// Wait 10 seconds between alerts\nif (isDark == true && wasDark == false &&\n    now - lastAlert >= 10000) {\n\n    context.set(\"lastAlert\", now);\n\n    msg.payload = \"The room is now dark\";\n    return msg;\n}\n\n// Stop repeated alerts\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -988,7 +989,74 @@
         ]
     },
     {
-        "id": "0781a9f8839bd9bf",
+        "id": "7334b42e8201088e",
+        "type": "ui_slider",
+        "z": "89487331617e744d",
+        "name": "Darkness Threshold Slider",
+        "label": "Darkness Threshold",
+        "tooltip": "",
+        "group": "09d9362eb892a30a",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "1023",
+        "step": 1,
+        "className": "",
+        "x": 1020,
+        "y": 1580,
+        "wires": [
+            [
+                "af1042f130e5ea23"
+            ]
+        ]
+    },
+    {
+        "id": "af1042f130e5ea23",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Threshold Command",
+        "func": "// Create the threshold command\nmsg.payload = \"T:\" + msg.payload + \"\\n\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1300,
+        "y": 1580,
+        "wires": [
+            [
+                "67427d0e6c0f14b2"
+            ]
+        ]
+    },
+    {
+        "id": "4e9891724a443c3c",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Sync Threshold Slider",
+        "func": "// Get the current and previous threshold\nlet threshold = msg.payload.threshold;\nlet previousThreshold = context.get(\"previousThreshold\");\n\n// Only update when the threshold changes\nif (threshold == previousThreshold) {\n    return null;\n}\n\n// Save the threshold\ncontext.set(\"previousThreshold\", threshold);\n\n// Update the slider\nmsg.payload = threshold;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 1580,
+        "wires": [
+            [
+                "7334b42e8201088e"
+            ]
+        ]
+    },
+    {
+        "id": "fb724b4771d0d407",
         "type": "global-config",
         "env": [],
         "modules": {

@@ -374,7 +374,11 @@ void loop() {
 
     // Keep light on setting
     Serial.print(" | KeepOn: ");
-    Serial.println(keepLightOn);
+    Serial.print(keepLightOn);
+
+    // Current darkness threshold
+    Serial.print(" | Threshold: ");
+    Serial.println(darknessThreshold);
 
     } 
     // End of sensor timing.
