@@ -1,0 +1,351 @@
+[
+    {
+        "id": "89487331617e744d",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a0200e0a0e97b014",
+        "type": "serial-port",
+        "name": "Smart Night Light Arduino",
+        "serialport": "COM5",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "43aabae9eca96683",
+        "type": "ui_tab",
+        "name": "Live Overview",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "c0f98118f0aa5717",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "907f610c5b0ca5fd",
+        "type": "ui_group",
+        "name": "Room Conditions",
+        "tab": "43aabae9eca96683",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "5ccfde76294dd1e8",
+        "type": "debug",
+        "z": "89487331617e744d",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "43190bfd7c48fc79",
+        "type": "serial in",
+        "z": "89487331617e744d",
+        "name": "",
+        "serial": "a0200e0a0e97b014",
+        "x": 150,
+        "y": 340,
+        "wires": [
+            [
+                "88b68d78141d0631"
+            ]
+        ]
+    },
+    {
+        "id": "88b68d78141d0631",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Validate and Process Data",
+        "func": "// Get the message and remove extra spaces\nlet data = msg.payload.trim();\n\n// Check the message format\nlet result = data.match(/^Light: (\\d+) \\| Distance: (-?\\d+\\.\\d+) cm \\| X: (\\d+) \\| Y: (\\d+) \\| Button: ([01]) \\| LED: ([01]) \\| Chosen\\.Brightness: (\\d+) \\| Current\\.Brightness: (\\d+) \\| Colour: ([0-3]) \\| KeepOn: ([01])$/);\n\n// Ignore incorrect messages\nif (result == null) {\n    return null;\n}\n\n// Separate the readings\nmsg.payload = {\n    light: Number(result[1]),\n    distance: Number(result[2]),\n    x: Number(result[3]),\n    y: Number(result[4]),\n    button: Number(result[5]),\n    led: Number(result[6]),\n    selectedBrightness: Number(result[7]),\n    currentBrightness: Number(result[8]),\n    colour: Number(result[9]),\n    keepOn: Number(result[10])\n};\n\n// Check the sensor limits\nif (msg.payload.light > 1023 ||\n    msg.payload.x > 1023 ||\n    msg.payload.y > 1023) {\n    return null;\n}\n\n// Check the brightness limits\nif (msg.payload.selectedBrightness > 255 ||\n    msg.payload.currentBrightness > 255) {\n    return null;\n}\n\n// Ignore invalid negative distances\nif (msg.payload.distance < 0 && msg.payload.distance != -1) {\n    return null;\n}\n\n// Send the data to the next node\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 340,
+        "wires": [
+            [
+                "5ccfde76294dd1e8",
+                "fd766e85a27dd11e",
+                "417965a7cb0a0eb9",
+                "3234b23c29c3d6d5"
+            ]
+        ]
+    },
+    {
+        "id": "a2775546d8689863",
+        "type": "ui_gauge",
+        "z": "89487331617e744d",
+        "name": "Room Brightness",
+        "group": "907f610c5b0ca5fd",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Room Brightness",
+        "label": "ADC",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "1023",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1070,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "fd766e85a27dd11e",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Get LDR Value",
+        "func": "// Get the light reading\nmsg.payload = msg.payload.light;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 340,
+        "wires": [
+            [
+                "a2775546d8689863"
+            ]
+        ]
+    },
+    {
+        "id": "417965a7cb0a0eb9",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Get Distance",
+        "func": "// Ignore readings without an echo\nif (msg.payload.distance <= 0) {\n    return null;\n}\n\n// Get the distance\nmsg.payload = msg.payload.distance;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 400,
+        "wires": [
+            [
+                "f6e6e5f455a9efca"
+            ]
+        ]
+    },
+    {
+        "id": "f6e6e5f455a9efca",
+        "type": "ui_gauge",
+        "z": "89487331617e744d",
+        "name": "Distance Gauge",
+        "group": "907f610c5b0ca5fd",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Distance",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "400",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1060,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "ef25615d7b02cc64",
+        "type": "ui_gauge",
+        "z": "89487331617e744d",
+        "name": "Light Percentage",
+        "group": "907f610c5b0ca5fd",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Ambient Light Percentage",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1070,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "3234b23c29c3d6d5",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Convert Light Percentage",
+        "func": "// Convert light reading to a percentage\nlet percentage = msg.payload.light / 1023 * 100;\n\n// Round the percentage\nmsg.payload = Math.round(percentage);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 460,
+        "wires": [
+            [
+                "ef25615d7b02cc64"
+            ]
+        ]
+    },
+    {
+        "id": "7c6e9ffed2b605e0",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
