@@ -240,8 +240,9 @@ void loop() {
     // 2. The distance reading is valid
     // 3. Someone is within the distance threshold
     // Turn on if dark and someone is nearby or KeepOn is enabled
+    // Turn on if dark and someone is nearby
     if (lightValue < darknessThreshold &&
-    ((distance > 0 && distance < distanceThreshold) ||
+    ((distance >= 2 && distance < distanceThreshold) ||
     keepLightOn == true)) {
 
         // Turn on the light with the chosen brightness
