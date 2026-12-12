@@ -176,11 +176,22 @@
         "className": ""
     },
     {
+        "id": "09d9362eb892a30a",
+        "type": "ui_group",
+        "name": "Night Light Controls",
+        "tab": "43aabae9eca96683",
+        "order": 5,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "5ccfde76294dd1e8",
         "type": "debug",
         "z": "89487331617e744d",
         "name": "debug 1",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -231,7 +242,9 @@
                 "f43a545720c6e38e",
                 "69c2aae7194de78e",
                 "59dbcb87cbc9d688",
-                "762566c55a1149b0"
+                "762566c55a1149b0",
+                "ca40c23f05d72d70",
+                "7cc2e0baa064b74a"
             ]
         ]
     },
@@ -289,7 +302,7 @@
         "type": "function",
         "z": "89487331617e744d",
         "name": "Get Distance",
-        "func": "// Ignore readings without an echo\nif (msg.payload.distance <= 0) {\n    return null;\n}\n\n// Get the distance\nmsg.payload = msg.payload.distance;\n\nreturn msg;",
+        "func": "// Ignore unreliable distance readings\nif (msg.payload.distance < 2 || msg.payload.distance > 400) {\n    return null;\n}\n\n// Get the distance\nmsg.payload = msg.payload.distance;\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -810,7 +823,172 @@
         "wires": []
     },
     {
-        "id": "ba2871cbcd34162b",
+        "id": "67427d0e6c0f14b2",
+        "type": "serial out",
+        "z": "89487331617e744d",
+        "name": "Send Commands to Arduino",
+        "serial": "a0200e0a0e97b014",
+        "x": 1560,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "efd244ea539ffe94",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Brightness Command",
+        "func": "// Create the brightness command\nmsg.payload = \"B:\" + msg.payload + \"\\n\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1300,
+        "y": 1380,
+        "wires": [
+            [
+                "67427d0e6c0f14b2"
+            ]
+        ]
+    },
+    {
+        "id": "29d23dd79ad75b6a",
+        "type": "ui_slider",
+        "z": "89487331617e744d",
+        "name": "Brightness Slider",
+        "label": "Adjust Brightness",
+        "tooltip": "",
+        "group": "09d9362eb892a30a",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "255",
+        "step": "5",
+        "className": "",
+        "x": 1070,
+        "y": 1380,
+        "wires": [
+            [
+                "efd244ea539ffe94"
+            ]
+        ]
+    },
+    {
+        "id": "ca40c23f05d72d70",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Sync Brightness Slider",
+        "func": "// Get the chosen brightness\nmsg.payload = msg.payload.selectedBrightness;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 1380,
+        "wires": [
+            [
+                "29d23dd79ad75b6a"
+            ]
+        ]
+    },
+    {
+        "id": "400e587456a9dc29",
+        "type": "ui_dropdown",
+        "z": "89487331617e744d",
+        "name": "Colour Selector",
+        "label": "Choose Colour",
+        "tooltip": "",
+        "place": "Select color",
+        "group": "09d9362eb892a30a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Warm Orange",
+                "value": 0,
+                "type": "num"
+            },
+            {
+                "label": "Red",
+                "value": 1,
+                "type": "num"
+            },
+            {
+                "label": "Blue",
+                "value": 2,
+                "type": "num"
+            },
+            {
+                "label": "White",
+                "value": 3,
+                "type": "num"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 1060,
+        "y": 1500,
+        "wires": [
+            [
+                "532f739d670b1e1a"
+            ]
+        ]
+    },
+    {
+        "id": "532f739d670b1e1a",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Colour Command",
+        "func": "// Create the colour command\nmsg.payload = \"C:\" + msg.payload + \"\\n\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1310,
+        "y": 1500,
+        "wires": [
+            [
+                "67427d0e6c0f14b2"
+            ]
+        ]
+    },
+    {
+        "id": "7cc2e0baa064b74a",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Sync Colour Selector",
+        "func": "// get the current and previous colour\nlet colour = msg.payload.colour;\nlet previousColour = context.get(\"previousColour\");\n\n// Only update when the colour changes\nif (colour == previousColour) {\n    return null;\n}\n\n// Save the colour\ncontext.set(\"previousColour\", colour);\n\n// Update the dropdown\nmsg.payload = colour;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 1500,
+        "wires": [
+            [
+                "400e587456a9dc29"
+            ]
+        ]
+    },
+    {
+        "id": "0781a9f8839bd9bf",
         "type": "global-config",
         "env": [],
         "modules": {
