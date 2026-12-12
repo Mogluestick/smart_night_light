@@ -58,7 +58,7 @@ bool commandTooLong = false;
 
 void setup() {
 
-    Serial.begin(9600);
+    Serial.begin(19200);
 
     //Ultrasonic sensor
     pinMode(PIN_TRIG, OUTPUT);
@@ -378,7 +378,11 @@ void loop() {
 
     // Current darkness threshold
     Serial.print(" | Threshold: ");
-    Serial.println(darknessThreshold);
+    Serial.print(darknessThreshold);
+
+    // Time of the sensor reading
+    Serial.print(" | Time: ");
+    Serial.println(previousSensorTime);
 
     } 
     // End of sensor timing.

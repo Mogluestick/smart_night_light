@@ -12,7 +12,7 @@
         "type": "serial-port",
         "name": "Smart Night Light Arduino",
         "serialport": "COM5",
-        "serialbaud": "9600",
+        "serialbaud": "19200",
         "databits": 8,
         "parity": "none",
         "stopbits": 1,
@@ -187,19 +187,30 @@
         "className": ""
     },
     {
+        "id": "d8253b014b8854e9",
+        "type": "ui_group",
+        "name": "Usage Statistics",
+        "tab": "43aabae9eca96683",
+        "order": 6,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "5ccfde76294dd1e8",
         "type": "debug",
         "z": "89487331617e744d",
         "name": "debug 1",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 220,
+        "x": 1360,
+        "y": 1260,
         "wires": []
     },
     {
@@ -208,8 +219,8 @@
         "z": "89487331617e744d",
         "name": "",
         "serial": "a0200e0a0e97b014",
-        "x": 110,
-        "y": 340,
+        "x": 490,
+        "y": 1420,
         "wires": [
             [
                 "88b68d78141d0631"
@@ -221,15 +232,15 @@
         "type": "function",
         "z": "89487331617e744d",
         "name": "Validate and Process Data",
-        "func": "// Get the message and remove extra spaces\nlet data = msg.payload.trim();\n\n// Check the message format\nlet result = data.match(/^Light: (\\d+) \\| Distance: (-?\\d+\\.\\d+) cm \\| X: (\\d+) \\| Y: (\\d+) \\| Button: ([01]) \\| LED: ([01]) \\| Chosen\\.Brightness: (\\d+) \\| Current\\.Brightness: (\\d+) \\| Colour: ([0-3]) \\| KeepOn: ([01]) \\| Threshold: (\\d+)$/);\n\n// Ignore incorrect messages\nif (result == null) {\n    return null;\n}\n\n// Separate the readings\nmsg.payload = {\n    light: Number(result[1]),\n    distance: Number(result[2]),\n    x: Number(result[3]),\n    y: Number(result[4]),\n    button: Number(result[5]),\n    led: Number(result[6]),\n    selectedBrightness: Number(result[7]),\n    currentBrightness: Number(result[8]),\n    colour: Number(result[9]),\n    keepOn: Number(result[10]),\n    threshold: Number(result[11])\n};\n\n// Check the sensor and threshold limits\nif (msg.payload.light > 1023 ||\n    msg.payload.x > 1023 ||\n    msg.payload.y > 1023 ||\n    msg.payload.threshold > 1023) {\n    return null;\n}\n\n// Check the brightness limits\nif (msg.payload.selectedBrightness > 255 ||\n    msg.payload.currentBrightness > 255) {\n    return null;\n}\n\n// Ignore invalid negative distances\nif (msg.payload.distance < 0 && msg.payload.distance != -1) {\n    return null;\n}\n\n// Send the data to the next node\nreturn msg;",
+        "func": "// Get the message and remove extra spaces\nlet data = msg.payload.trim();\n\n// Check the message format\nlet result = data.match(/^Light: (\\d+) \\| Distance: (-?\\d+\\.\\d+) cm \\| X: (\\d+) \\| Y: (\\d+) \\| Button: ([01]) \\| LED: ([01]) \\| Chosen\\.Brightness: (\\d+) \\| Current\\.Brightness: (\\d+) \\| Colour: ([0-3]) \\| KeepOn: ([01]) \\| Threshold: (\\d+) \\| Time: (\\d+)$/);\n\n// Ignore incorrect messages\nif (result == null) {\n    return null;\n}\n\n// Separate the readings\nmsg.payload = {\n    light: Number(result[1]),\n    distance: Number(result[2]),\n    x: Number(result[3]),\n    y: Number(result[4]),\n    button: Number(result[5]),\n    led: Number(result[6]),\n    selectedBrightness: Number(result[7]),\n    currentBrightness: Number(result[8]),\n    colour: Number(result[9]),\n    keepOn: Number(result[10]),\n    threshold: Number(result[11]),\n    time: Number(result[12])\n};\n\n// Check the sensor and threshold limits\nif (msg.payload.light > 1023 ||\n    msg.payload.x > 1023 ||\n    msg.payload.y > 1023 ||\n    msg.payload.threshold > 1023) {\n    return null;\n}\n\n// Check the brightness limits\nif (msg.payload.selectedBrightness > 255 ||\n    msg.payload.currentBrightness > 255) {\n    return null;\n}\n\n// Check the timestamp limit\nif (msg.payload.time > 4294967295) {\n    return null;\n}\n\n// Ignore invalid negative distances\nif (msg.payload.distance < 0 && msg.payload.distance != -1) {\n    return null;\n}\n\n// Send the data to the next node\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 400,
-        "y": 340,
+        "x": 840,
+        "y": 1420,
         "wires": [
             [
                 "5ccfde76294dd1e8",
@@ -245,7 +256,8 @@
                 "762566c55a1149b0",
                 "ca40c23f05d72d70",
                 "7cc2e0baa064b74a",
-                "4e9891724a443c3c"
+                "4e9891724a443c3c",
+                "36965c8e6bd42123"
             ]
         ]
     },
@@ -273,8 +285,8 @@
         "seg2": "",
         "diff": false,
         "className": "",
-        "x": 1070,
-        "y": 340,
+        "x": 1790,
+        "y": 1380,
         "wires": []
     },
     {
@@ -289,8 +301,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 340,
+        "x": 1380,
+        "y": 1380,
         "wires": [
             [
                 "a2775546d8689863",
@@ -310,8 +322,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 650,
-        "y": 460,
+        "x": 1370,
+        "y": 1500,
         "wires": [
             [
                 "f6e6e5f455a9efca",
@@ -343,8 +355,8 @@
         "seg2": "",
         "diff": false,
         "className": "",
-        "x": 1060,
-        "y": 460,
+        "x": 1780,
+        "y": 1500,
         "wires": []
     },
     {
@@ -371,8 +383,8 @@
         "seg2": "",
         "diff": false,
         "className": "",
-        "x": 1070,
-        "y": 580,
+        "x": 1790,
+        "y": 1620,
         "wires": []
     },
     {
@@ -387,8 +399,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 690,
-        "y": 580,
+        "x": 1410,
+        "y": 1620,
         "wires": [
             [
                 "ef25615d7b02cc64"
@@ -433,8 +445,8 @@
         "outputs": 1,
         "useDifferentColor": false,
         "className": "",
-        "x": 1050,
-        "y": 300,
+        "x": 1770,
+        "y": 1340,
         "wires": [
             []
         ]
@@ -477,8 +489,8 @@
         "outputs": 1,
         "useDifferentColor": false,
         "className": "",
-        "x": 1060,
-        "y": 420,
+        "x": 1780,
+        "y": 1460,
         "wires": [
             []
         ]
@@ -495,8 +507,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 720,
+        "x": 1380,
+        "y": 1760,
         "wires": [
             [
                 "11fc076ff163bcf1"
@@ -520,8 +532,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1050,
-        "y": 720,
+        "x": 1770,
+        "y": 1760,
         "wires": []
     },
     {
@@ -536,8 +548,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
-        "y": 820,
+        "x": 1400,
+        "y": 1860,
         "wires": [
             [
                 "1b5b431286ab2cc6"
@@ -568,8 +580,8 @@
         "seg2": "",
         "diff": false,
         "className": "",
-        "x": 1060,
-        "y": 820,
+        "x": 1780,
+        "y": 1860,
         "wires": []
     },
     {
@@ -584,8 +596,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
-        "y": 920,
+        "x": 1400,
+        "y": 1960,
         "wires": [
             [
                 "ea4dbabef3c1030b"
@@ -609,8 +621,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1060,
-        "y": 920,
+        "x": 1780,
+        "y": 1960,
         "wires": []
     },
     {
@@ -625,8 +637,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 670,
-        "y": 1020,
+        "x": 1390,
+        "y": 2060,
         "wires": [
             [
                 "d0cc562a369ae8b1"
@@ -650,8 +662,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1060,
-        "y": 1020,
+        "x": 1780,
+        "y": 2060,
         "wires": []
     },
     {
@@ -666,8 +678,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 1120,
+        "x": 1380,
+        "y": 2160,
         "wires": [
             [
                 "c1213157912f5d9f"
@@ -697,8 +709,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1060,
-        "y": 1180,
+        "x": 1780,
+        "y": 2220,
         "wires": []
     },
     {
@@ -718,8 +730,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1060,
-        "y": 1140,
+        "x": 1780,
+        "y": 2180,
         "wires": []
     },
     {
@@ -739,8 +751,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1060,
-        "y": 1100,
+        "x": 1780,
+        "y": 2140,
         "wires": []
     },
     {
@@ -755,8 +767,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 1260,
+        "x": 1380,
+        "y": 2300,
         "wires": [
             [
                 "7e1ce428c6453114"
@@ -780,8 +792,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1060,
-        "y": 1260,
+        "x": 1780,
+        "y": 2300,
         "wires": []
     },
     {
@@ -796,8 +808,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 1320,
+        "x": 1380,
+        "y": 2360,
         "wires": [
             [
                 "2cb2a56b638a5a07"
@@ -819,8 +831,8 @@
         "className": "",
         "topic": "",
         "name": "Darkness Notification",
-        "x": 1080,
-        "y": 1320,
+        "x": 1800,
+        "y": 2360,
         "wires": []
     },
     {
@@ -829,8 +841,8 @@
         "z": "89487331617e744d",
         "name": "Send Commands to Arduino",
         "serial": "a0200e0a0e97b014",
-        "x": 1560,
-        "y": 1440,
+        "x": 2280,
+        "y": 2480,
         "wires": []
     },
     {
@@ -845,8 +857,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1300,
-        "y": 1380,
+        "x": 2020,
+        "y": 2420,
         "wires": [
             [
                 "67427d0e6c0f14b2"
@@ -872,8 +884,8 @@
         "max": "255",
         "step": "5",
         "className": "",
-        "x": 1070,
-        "y": 1380,
+        "x": 1790,
+        "y": 2420,
         "wires": [
             [
                 "efd244ea539ffe94"
@@ -892,8 +904,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
-        "y": 1380,
+        "x": 1400,
+        "y": 2420,
         "wires": [
             [
                 "29d23dd79ad75b6a"
@@ -940,8 +952,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1060,
-        "y": 1500,
+        "x": 1780,
+        "y": 2540,
         "wires": [
             [
                 "532f739d670b1e1a"
@@ -960,8 +972,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1310,
-        "y": 1500,
+        "x": 2030,
+        "y": 2540,
         "wires": [
             [
                 "67427d0e6c0f14b2"
@@ -980,8 +992,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
-        "y": 1500,
+        "x": 1400,
+        "y": 2540,
         "wires": [
             [
                 "400e587456a9dc29"
@@ -1007,8 +1019,8 @@
         "max": "1023",
         "step": 1,
         "className": "",
-        "x": 1020,
-        "y": 1580,
+        "x": 1740,
+        "y": 2620,
         "wires": [
             [
                 "af1042f130e5ea23"
@@ -1027,8 +1039,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1300,
-        "y": 1580,
+        "x": 2020,
+        "y": 2620,
         "wires": [
             [
                 "67427d0e6c0f14b2"
@@ -1047,8 +1059,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
-        "y": 1580,
+        "x": 1400,
+        "y": 2620,
         "wires": [
             [
                 "7334b42e8201088e"
@@ -1056,7 +1068,124 @@
         ]
     },
     {
-        "id": "fb724b4771d0d407",
+        "id": "36965c8e6bd42123",
+        "type": "function",
+        "z": "89487331617e744d",
+        "name": "Advanced Statistics",
+        "func": "// Reset the statistics\nif (msg.payload == \"reset\") {\n\n    context.set(\"activationCount\", 0);\n    context.set(\"darkTime\", 0);\n    context.set(\"ledTime\", 0);\n\n    // Reset the previous timestamp\n    context.set(\"previousTime\", undefined);\n\n    // Display the reset values\n    return [\n        { payload: 0 },\n        { payload: 0 },\n        { payload: 0 }\n    ];\n}\n\n// Get the saved statistics\nlet activationCount = context.get(\"activationCount\") || 0;\nlet darkTime = context.get(\"darkTime\") || 0;\nlet ledTime = context.get(\"ledTime\") || 0;\n\n// Get the previous conditions\nlet wasOn = context.get(\"wasOn\") || false;\nlet wasDark = context.get(\"wasDark\") || false;\n\n// Get the time from Arduino\nlet now = msg.payload.time;\nlet previousTime = context.get(\"previousTime\");\n\n// Calculate the time between readings\nlet elapsedTime = 0;\n\nif (previousTime !== undefined && now >= previousTime) {\n    elapsedTime = (now - previousTime) / 1000;\n}\n\n\n// Check the current conditions\nlet isOn = msg.payload.currentBrightness > 0;\nlet isDark = msg.payload.light < msg.payload.threshold;\n\n\n// Count new LED activations\nif (isOn == true && wasOn == false) {\n    activationCount++;\n}\n\n// Calculate usage time\n// Ignore long gaps in communication\nif (elapsedTime <= 2) {\n\n    if (wasDark == true) {\n        darkTime += elapsedTime;\n    }\n\n    if (wasOn == true) {\n        ledTime += elapsedTime;\n    }\n}\n\n// Save the statistics\ncontext.set(\"activationCount\", activationCount);\ncontext.set(\"darkTime\", darkTime);\ncontext.set(\"ledTime\", ledTime);\n\n// Save the current conditions\ncontext.set(\"wasOn\", isOn);\ncontext.set(\"wasDark\", isDark);\ncontext.set(\"previousTime\", now);\n\n// Send the results\nreturn [\n    {payload: activationCount},\n    {payload: Math.round(darkTime)},\n    {payload: Math.round(ledTime)}\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1410,
+        "y": 2700,
+        "wires": [
+            [
+                "becbbf6e54c17840"
+            ],
+            [
+                "c9236dfd2732fba9"
+            ],
+            [
+                "133c290016549784"
+            ]
+        ]
+    },
+    {
+        "id": "c9236dfd2732fba9",
+        "type": "ui_text",
+        "z": "89487331617e744d",
+        "group": "d8253b014b8854e9",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Time in Darkness",
+        "label": "Time in Darkness",
+        "format": "{{msg.payload}} s",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1710,
+        "y": 2740,
+        "wires": []
+    },
+    {
+        "id": "becbbf6e54c17840",
+        "type": "ui_text",
+        "z": "89487331617e744d",
+        "group": "d8253b014b8854e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Activation Count",
+        "label": "Activation Count",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1700,
+        "y": 2700,
+        "wires": []
+    },
+    {
+        "id": "133c290016549784",
+        "type": "ui_text",
+        "z": "89487331617e744d",
+        "group": "d8253b014b8854e9",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "LED Usage Time",
+        "label": "LED Usage Time",
+        "format": "{{msg.payload}} s",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1710,
+        "y": 2780,
+        "wires": []
+    },
+    {
+        "id": "f386dc3184b44f76",
+        "type": "ui_button",
+        "z": "89487331617e744d",
+        "name": "Reset Statistics",
+        "group": "d8253b014b8854e9",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset Statistics",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "refresh",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 1080,
+        "y": 2700,
+        "wires": [
+            [
+                "36965c8e6bd42123"
+            ]
+        ]
+    },
+    {
+        "id": "c2e63b30a19b4092",
         "type": "global-config",
         "env": [],
         "modules": {
