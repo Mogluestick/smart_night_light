@@ -39,7 +39,7 @@
         "id": "c0f98118f0aa5717",
         "type": "ui_base",
         "theme": {
-            "name": "theme-light",
+            "name": "theme-dark",
             "lightTheme": {
                 "default": "#0094CE",
                 "baseColor": "#0094CE",
@@ -49,9 +49,10 @@
             },
             "darkTheme": {
                 "default": "#097479",
-                "baseColor": "#097479",
+                "baseColor": "#ffa726",
                 "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": false
+                "edited": true,
+                "reset": false
             },
             "customTheme": {
                 "name": "Untitled Theme 1",
@@ -61,16 +62,16 @@
             },
             "themeState": {
                 "base-color": {
-                    "default": "#0094CE",
-                    "value": "#0094CE",
-                    "edited": false
+                    "default": "#097479",
+                    "value": "#ffa726",
+                    "edited": true
                 },
                 "page-titlebar-backgroundColor": {
-                    "value": "#0094CE",
+                    "value": "#ffa726",
                     "edited": false
                 },
                 "page-backgroundColor": {
-                    "value": "#fafafa",
+                    "value": "#111111",
                     "edited": false
                 },
                 "page-sidebar-backgroundColor": {
@@ -78,27 +79,27 @@
                     "edited": false
                 },
                 "group-textColor": {
-                    "value": "#1bbfff",
+                    "value": "#ffc672",
                     "edited": false
                 },
                 "group-borderColor": {
-                    "value": "#ffffff",
+                    "value": "#555555",
                     "edited": false
                 },
                 "group-backgroundColor": {
-                    "value": "#ffffff",
+                    "value": "#333333",
                     "edited": false
                 },
                 "widget-textColor": {
-                    "value": "#111111",
+                    "value": "#eeeeee",
                     "edited": false
                 },
                 "widget-backgroundColor": {
-                    "value": "#0094ce",
+                    "value": "#ffa726",
                     "edited": false
                 },
                 "widget-borderColor": {
-                    "value": "#ffffff",
+                    "value": "#333333",
                     "edited": false
                 },
                 "base-font": {
@@ -114,7 +115,7 @@
             }
         },
         "site": {
-            "name": "Node-RED Dashboard",
+            "name": "Smart Night Light",
             "hideToolbar": "false",
             "allowSwipe": "false",
             "lockMenu": "false",
@@ -144,33 +145,11 @@
         "className": ""
     },
     {
-        "id": "15918b9f733281b5",
-        "type": "ui_group",
-        "name": "Sensor History",
-        "tab": "f7db409ceb3b26f2",
-        "order": 2,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
-    },
-    {
         "id": "16662721889b73e8",
         "type": "ui_group",
         "name": "Night Light Status",
         "tab": "43aabae9eca96683",
         "order": 3,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "66ac84fe64c0714b",
-        "type": "ui_group",
-        "name": "Live Statistics",
-        "tab": "f7db409ceb3b26f2",
-        "order": 4,
         "disp": true,
         "width": 6,
         "collapse": false,
@@ -188,6 +167,36 @@
         "className": ""
     },
     {
+        "id": "f7db409ceb3b26f2",
+        "type": "ui_tab",
+        "name": "Statistics & History",
+        "icon": "assessment",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "15918b9f733281b5",
+        "type": "ui_group",
+        "name": "Sensor History",
+        "tab": "f7db409ceb3b26f2",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "66ac84fe64c0714b",
+        "type": "ui_group",
+        "name": "Live Statistics",
+        "tab": "f7db409ceb3b26f2",
+        "order": 4,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "d8253b014b8854e9",
         "type": "ui_group",
         "name": "Usage Statistics",
@@ -197,14 +206,6 @@
         "width": 6,
         "collapse": false,
         "className": ""
-    },
-    {
-        "id": "f7db409ceb3b26f2",
-        "type": "ui_tab",
-        "name": "Statistics & History",
-        "icon": "assessment",
-        "disabled": false,
-        "hidden": false
     },
     {
         "id": "5ccfde76294dd1e8",
@@ -248,15 +249,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 840,
-        "y": 1420,
+        "x": 700,
+        "y": 1760,
         "wires": [
             [
                 "5ccfde76294dd1e8",
                 "fd766e85a27dd11e",
                 "417965a7cb0a0eb9",
                 "3234b23c29c3d6d5",
-                "18c42c0b46d3e0fb",
                 "8ed857967104409b",
                 "63381efed606d9f9",
                 "f43a545720c6e38e",
@@ -266,7 +266,8 @@
                 "ca40c23f05d72d70",
                 "7cc2e0baa064b74a",
                 "4e9891724a443c3c",
-                "36965c8e6bd42123"
+                "36965c8e6bd42123",
+                "18c42c0b46d3e0fb"
             ]
         ]
     },
@@ -276,7 +277,7 @@
         "z": "89487331617e744d",
         "name": "Room Brightness",
         "group": "907f610c5b0ca5fd",
-        "order": 0,
+        "order": 3,
         "width": 0,
         "height": 0,
         "gtype": "gage",
@@ -346,7 +347,7 @@
         "z": "89487331617e744d",
         "name": "Distance Gauge",
         "group": "907f610c5b0ca5fd",
-        "order": 1,
+        "order": 4,
         "width": 0,
         "height": 0,
         "gtype": "gage",
@@ -422,7 +423,7 @@
         "z": "89487331617e744d",
         "name": "LDR History",
         "group": "15918b9f733281b5",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "label": "Room Brightness History",
@@ -466,7 +467,7 @@
         "z": "89487331617e744d",
         "name": "Distance History",
         "group": "15918b9f733281b5",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "label": "Distance History",
@@ -520,30 +521,9 @@
         "y": 1760,
         "wires": [
             [
-                "11fc076ff163bcf1"
+                "92b622dd5aefc67e"
             ]
         ]
-    },
-    {
-        "id": "11fc076ff163bcf1",
-        "type": "ui_text",
-        "z": "89487331617e744d",
-        "group": "16662721889b73e8",
-        "order": 0,
-        "width": 0,
-        "height": 0,
-        "name": "LED Status",
-        "label": "LED Status",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#000000",
-        "x": 1770,
-        "y": 1760,
-        "wires": []
     },
     {
         "id": "8ed857967104409b",
@@ -571,7 +551,7 @@
         "z": "89487331617e744d",
         "name": "LED Brightness",
         "group": "16662721889b73e8",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "gtype": "gage",
@@ -618,7 +598,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "16662721889b73e8",
-        "order": 2,
+        "order": 3,
         "width": 0,
         "height": 0,
         "name": "Selected Colour",
@@ -659,7 +639,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "16662721889b73e8",
-        "order": 3,
+        "order": 4,
         "width": 0,
         "height": 0,
         "name": "Keep Light On",
@@ -706,7 +686,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "66ac84fe64c0714b",
-        "order": 2,
+        "order": 3,
         "width": 0,
         "height": 0,
         "name": "Maximum Light",
@@ -727,7 +707,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "66ac84fe64c0714b",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "name": "Minimum Light",
@@ -748,7 +728,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "66ac84fe64c0714b",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "name": "Average Light",
@@ -789,7 +769,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "907f610c5b0ca5fd",
-        "order": 3,
+        "order": 1,
         "width": 0,
         "height": 0,
         "name": "Room Condition",
@@ -882,7 +862,7 @@
         "label": "Adjust Brightness",
         "tooltip": "",
         "group": "09d9362eb892a30a",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -930,7 +910,7 @@
         "tooltip": "",
         "place": "Select color",
         "group": "09d9362eb892a30a",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -1017,7 +997,7 @@
         "label": "Darkness Threshold",
         "tooltip": "",
         "group": "09d9362eb892a30a",
-        "order": 2,
+        "order": 3,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -1107,7 +1087,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "d8253b014b8854e9",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "name": "Time in Darkness",
@@ -1128,7 +1108,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "d8253b014b8854e9",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "name": "Activation Count",
@@ -1149,7 +1129,7 @@
         "type": "ui_text",
         "z": "89487331617e744d",
         "group": "d8253b014b8854e9",
-        "order": 2,
+        "order": 3,
         "width": 0,
         "height": 0,
         "name": "LED Usage Time",
@@ -1171,7 +1151,7 @@
         "z": "89487331617e744d",
         "name": "Reset Statistics",
         "group": "d8253b014b8854e9",
-        "order": 3,
+        "order": 4,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -1194,7 +1174,28 @@
         ]
     },
     {
-        "id": "f6df92f9e2b4c824",
+        "id": "92b622dd5aefc67e",
+        "type": "ui_template",
+        "z": "89487331617e744d",
+        "group": "16662721889b73e8",
+        "name": "Custom LED Status",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n    .light-card {\n        text-align: center;\n        padding: 15px;\n        border-radius: 10px;\n        background-color: #242424;\n        color: #ffffff;\n    }\n\n    .light-on {\n        color: #66bb6a;\n        font-size: 24px;\n        font-weight: bold;\n    }\n\n    .light-off {\n        color: #ef5350;\n        font-size: 24px;\n        font-weight: bold;\n    }\n</style>\n\n<div class=\"light-card\">\n\n    <h3>Smart Night Light</h3>\n\n    <div ng-if=\"msg.payload == 'ON'\" class=\"light-on\">\n        ● Light is ON\n    </div>\n\n    <div ng-if=\"msg.payload == 'OFF'\" class=\"light-off\">\n        ● Light is OFF\n    </div>\n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1810,
+        "y": 1780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c10f4f6d6b823ec9",
         "type": "global-config",
         "env": [],
         "modules": {
