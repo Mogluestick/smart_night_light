@@ -142,7 +142,7 @@ If I were to do this project again, I would start learning Node-RED earlier and 
 - Computer Toolkit course materials
 - Arduino documentation
 - Node-Red documentation
-- Dachboard background image(Dark bedroom background)
+- [Dachboard background image](https://images.openai.com/static-rsc-4/A_lCUDm6juEGMs123BEaE7vlA-bUASKA0LXUfQkzu5Faanr7TNGclaIc5KLXNE9GSKXYTp5NJg55AMirwQhYxk2mQ67BVBIU5_6j0yFVREmK4F7VNSnG6E3JFacu-r1eCVGXczJydcSuU4_ES6gxLXRpvx_raQBbKfWRNbxkcaD8dWLePrDbwyrtpJVYNidC?purpose=fullsize)
 - Tinkercad
 
 ### AI Tools Used
